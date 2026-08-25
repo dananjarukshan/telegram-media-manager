@@ -1,0 +1,30 @@
+[Unit]
+Description=Single-account Telegram media Render-style worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telegramapp
+Group=telegramapp
+WorkingDirectory=/home/telegramapp/telegram-media-manager
+EnvironmentFile=/home/telegramapp/telegram-media-manager/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/telegramapp/telegram-media-manager/.venv/bin/python /home/telegramapp/telegram-media-manager/render_worker.py
+Restart=on-failure
+RestartSec=15s
+KillSignal=SIGINT
+TimeoutStopSec=10min
+SuccessExitStatus=SIGINT SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-worker-%i
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/telegramapp/telegram-media-manager
+
+[Install]
+WantedBy=multi-user.target

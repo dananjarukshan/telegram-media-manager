@@ -1,0 +1,16 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+
+sessions/
+*.session
+*.session-journal
+
+downloads/
+temp_downloads/
+logs/
+data/*.db
+
+cloud-test.txt
+

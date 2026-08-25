@@ -1,0 +1,8 @@
+telethon
+python-telegram-bot
+python-dotenv
+aiosqlite
+aiofiles
+boto3
+botocore
+pytest
