@@ -18,3 +18,10 @@ exports/
 
 cloud-test.txt
 
+
+# Deployment/private runtime files
+backups/
+*.db
+channels_to_scrape.txt
+~$*.docx
+~WRL*.tmp
